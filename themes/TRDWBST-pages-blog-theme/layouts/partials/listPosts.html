@@ -11,7 +11,7 @@
         {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
         {{- $dateHuman := .Date | time.Format "2006年1月2日" }}
         {{- $description := .Description | default (printf "%s" (.Plain | truncate 150)) }}
-        {{- $author := .Description.author |default "佚名" }}
+        {{- $author := .Params.author |default "佚名" }}
         <p>日期:&emsp;<span>{{ $dateHuman }}</span>&emsp;&emsp;作者:&ensp;<span>{{ $author }}</span></p>
         <div class="categoriesAndTagsBoxAll">
             <div class="categoriesBox">{{- partial "terms.html" (dict "taxonomy" "categories" "page" .) }}</div>

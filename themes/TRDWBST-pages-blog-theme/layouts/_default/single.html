@@ -478,13 +478,13 @@
     <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.0.0/tex-svg.js"></script>
     <div class="cnt">
         <div class="backgroundImg">
-            {{ $bgImgSrc := .Description.backgroundImage |default "https://5h9igzqanx.github.io/TRDWBST-media/picture/blog/bgImg/default.jpg" }}
+            {{ $bgImgSrc := .Params.backgroundImage |default "https://5h9igzqanx.github.io/TRDWBST-media/picture/blog/bgImg/default.jpg" }}
             <img src="{{ $bgImgSrc }}" alt="" title="">
         </div>
         <header class="cntTitle">
             {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
             {{ $dateHuman := .Date | time.Format "2006年1月2日15:04" }}
-            {{ $author := .Description.author | default "佚名"}}
+            {{ $author := .Params.author | default "佚名"}}
             <h1>{{ .Title }}</h1>
             <p>⏰:<span>{{ $dateHuman }}</span>&emsp;&emsp;📝:<span>{{ $author }}</span></p>
             <div class="categoriesAndTagsBoxAll">
